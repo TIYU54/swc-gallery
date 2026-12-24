@@ -2,7 +2,7 @@
   "name": "swc-gallery",
   "author": "TIYU54",
   "url": "https://github.com/TIYU54/swc-gallery",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "minAppVersion": "3.0.0",
   "backends": [
     "all"
