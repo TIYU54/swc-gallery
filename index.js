@@ -18,7 +18,7 @@ const IMG_RE = /\.(png|jpe?g|jfif|pjpeg|pjp|webp|avif|apng|gif|bmp|svg|tiff?|hei
 const VID_RE = /\.(mp4|m4v|webm|ogv|ogg|mov|mkv)$/i;
 
 const ICON = {
-    logo: `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="19" stroke="currentColor" stroke-width="2.4" opacity=".9"/><circle cx="24" cy="24" r="7.5" fill="currentColor"/><path d="M24 5v7M24 36v7M5 24h7M36 24h7M10.6 10.6l5 5M32.4 32.4l5 5M37.4 10.6l-5 5M15.6 32.4l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".75"/></svg>`,
+    logo: `<svg viewBox="0 0 48 48" fill="none"><path d="M17.5 12l2.4-3.2a2 2 0 0 1 1.6-.8h5a2 2 0 0 1 1.6.8L30.5 12" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><rect x="6" y="12" width="36" height="27" rx="8.5" stroke="currentColor" stroke-width="2.8"/><circle cx="24" cy="25.5" r="7" stroke="currentColor" stroke-width="2.8"/><circle cx="35.6" cy="18.4" r="1.8" fill="currentColor"/></svg>`,
     image: `<svg viewBox="0 0 24 24" fill="none"><rect x="3.2" y="4.5" width="17.6" height="15" rx="3" stroke="currentColor" stroke-width="1.8"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor"/><path d="M4 17l4.6-4.2 3.6 3.1 3.2-3 4.6 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     video: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="13" height="13" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M16 10.2l4.6-2.6v8.8L16 13.8z" fill="currentColor"/></svg>`,
     folder: `<svg viewBox="0 0 24 24" fill="none"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h3.8l2 2.2h6.8a2.2 2.2 0 0 1 2.2 2.2v7.4a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
@@ -61,7 +61,7 @@ const ICON = {
     fullscreen: `<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
 
-const TOPBAR_ICON = `<svg viewBox="0 0 48 48" fill="none"><rect x="4" y="8" width="40" height="32" rx="9" stroke="currentColor" stroke-width="2.6"/><circle cx="16" cy="19" r="3.2" fill="currentColor"/><path d="M8 33l9.5-8.8 7 6.1 6.5-6.2L41 33" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const TOPBAR_ICON = `<svg viewBox="0 0 48 48" fill="none"><path d="M17.5 12l2.4-3.2a2 2 0 0 1 1.6-.8h5a2 2 0 0 1 1.6.8L30.5 12" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><rect x="6" y="12" width="36" height="27" rx="8.5" stroke="currentColor" stroke-width="2.8"/><circle cx="24" cy="25.5" r="7" stroke="currentColor" stroke-width="2.8"/><circle cx="35.6" cy="18.4" r="1.8" fill="currentColor"/></svg>`;
 
 const ICONS = ICON.logo.replace("<svg ", `<symbol id="swcGallery" `).replace("</svg>", "</symbol>") +
     `<symbol id="swcGalleryTop" viewBox="0 0 48 48">${TOPBAR_ICON.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</symbol>`;
