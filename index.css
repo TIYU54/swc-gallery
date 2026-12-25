@@ -197,8 +197,8 @@
     border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
     background: #ffffff;
-    border: 1px solid var(--gx-line);
-    box-shadow: var(--gx-shadow-sm);
+    border: none;
+    box-shadow: none;
     flex: none;
     overflow: hidden;
     cursor: default;
