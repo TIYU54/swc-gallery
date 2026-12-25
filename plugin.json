@@ -2,7 +2,7 @@
   "name": "swc-gallery",
   "author": "失焦",
   "url": "https://github.com/TIYU54/swc-gallery",
-  "version": "1.0.24",
+  "version": "1.0.25",
   "minAppVersion": "3.0.0",
   "backends": [
     "all"
