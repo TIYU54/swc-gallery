@@ -1,8 +1,8 @@
 {
   "name": "swc-gallery",
-  "author": "TIYU54",
+  "author": "失焦",
   "url": "https://github.com/TIYU54/swc-gallery",
-  "version": "1.0.15",
+  "version": "1.0.24",
   "minAppVersion": "3.0.0",
   "backends": [
     "all"

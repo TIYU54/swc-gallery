@@ -18,7 +18,7 @@ const IMG_RE = /\.(png|jpe?g|jfif|pjpeg|pjp|webp|avif|apng|gif|bmp|svg|tiff?|hei
 const VID_RE = /\.(mp4|m4v|webm|ogv|ogg|mov|mkv)$/i;
 
 const ICON = {
-    logo: `<svg viewBox="4 5 40 36" style="fill:currentColor;stroke:none"><path fill-rule="evenodd" clip-rule="evenodd" style="fill:currentColor;stroke:none" d="M17.5 12L19.8 8.4A2.2 2.2 0 0 1 21.6 7.4H26.4A2.2 2.2 0 0 1 28.2 8.4L30.5 12H33.5A8.5 8.5 0 0 1 42 20.5V30.5A8.5 8.5 0 0 1 33.5 39H14.5A8.5 8.5 0 0 1 6 30.5V20.5A8.5 8.5 0 0 1 14.5 12H17.5ZM24 18.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14Z"/></svg>`,
+    logo: `<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="16.7" cy="7.1" r="2.5" fill="currentColor"/><path d="M2.3 19.8 8.4 9.2c.6-1.1 2.1-1.1 2.7 0l3.2 5.5 2.1-3.2c.6-1 2-1 2.6 0l4.9 8.3c.6 1-.1 2.2-1.3 2.2H3.6c-1.2 0-1.9-1.2-1.3-2.2z" fill="currentColor"/></svg>`,
     image: `<svg viewBox="0 0 24 24" fill="none"><rect x="3.2" y="4.5" width="17.6" height="15" rx="3" stroke="currentColor" stroke-width="1.8"/><circle cx="8.6" cy="9.6" r="1.7" fill="currentColor"/><path d="M4 17l4.6-4.2 3.6 3.1 3.2-3 4.6 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     video: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5.5" width="13" height="13" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M16 10.2l4.6-2.6v8.8L16 13.8z" fill="currentColor"/></svg>`,
     folder: `<svg viewBox="0 0 24 24" fill="none"><path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h3.8l2 2.2h6.8a2.2 2.2 0 0 1 2.2 2.2v7.4a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
@@ -61,10 +61,10 @@ const ICON = {
     fullscreen: `<svg viewBox="0 0 24 24" fill="none"><path d="M4.5 9V4.5H9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
 
-const TOPBAR_ICON = `<svg viewBox="4 5 40 36" style="fill:currentColor;stroke:none"><path fill-rule="evenodd" clip-rule="evenodd" style="fill:currentColor;stroke:none" d="M17.5 12L19.8 8.4A2.2 2.2 0 0 1 21.6 7.4H26.4A2.2 2.2 0 0 1 28.2 8.4L30.5 12H33.5A8.5 8.5 0 0 1 42 20.5V30.5A8.5 8.5 0 0 1 33.5 39H14.5A8.5 8.5 0 0 1 6 30.5V20.5A8.5 8.5 0 0 1 14.5 12H17.5ZM24 18.5a7 7 0 1 0 0 14a7 7 0 1 0 0-14Z"/></svg>`;
+const TOPBAR_ICON = `<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="16.7" cy="7.1" r="2.5" fill="currentColor"/><path d="M2.3 19.8 8.4 9.2c.6-1.1 2.1-1.1 2.7 0l3.2 5.5 2.1-3.2c.6-1 2-1 2.6 0l4.9 8.3c.6 1-.1 2.2-1.3 2.2H3.6c-1.2 0-1.9-1.2-1.3-2.2z" fill="currentColor"/></svg>`;
 
 const ICONS = ICON.logo.replace("<svg ", `<symbol id="swcGallery" `).replace("</svg>", "</symbol>") +
-    `<symbol id="swcGalleryTop" viewBox="0 0 48 48">${TOPBAR_ICON.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</symbol>`;
+    `<symbol id="swcGalleryTop" viewBox="0 0 24 24">${TOPBAR_ICON.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</symbol>`;
 
 /* ------------------------------------------------------------------ *
  * 小工具
@@ -483,6 +483,7 @@ class GalleryApp {
 
     mount() {
         this.el.className = "gx-app";
+        const uid = "gx" + Math.random().toString(36).slice(2, 7);
         this.el.innerHTML = `
 <div class="gx-aurora" aria-hidden="true">
     <i class="gx-aurora__b gx-aurora__b--1"></i>
@@ -491,7 +492,7 @@ class GalleryApp {
 </div>
 <aside class="gx-side">
     <div class="gx-brand">
-        <span class="gx-brand__mark" data-role="brandmark"><img class="gx-brand__still" src="/plugins/swc-gallery/brand-camera.png" alt=""><img class="gx-brand__gif" data-src="/plugins/swc-gallery/brand-camera.gif" alt=""></span>
+        <span class="gx-brand__badge"><i class="gx-brand__aura" aria-hidden="true"></i><span class="gx-brand__mark" data-role="brandmark"><img class="gx-brand__still" src="/plugins/swc-gallery/brand-camera.png" alt=""><img class="gx-brand__gif" data-src="/plugins/swc-gallery/brand-camera.gif" alt=""></span></span>
         <span class="gx-brand__txt">
             <span class="gx-brand__name">光影图库</span>
         </span>
@@ -509,10 +510,51 @@ class GalleryApp {
         <div class="gx-tagcloud" data-role="tags"></div>
     </div>
     <div class="gx-side__foot">
-        <div class="gx-side__stats" data-role="stats"></div>
-        <div class="gx-side__tools">
-            <span class="gx-side__path" title="图片存储位置：工作空间 / data/public/swc-gallery">${ICON.folder}<span>data/public/swc-gallery</span></span>
-            <button type="button" class="gx-mini" data-act="theme" title="切换外观（跟随思源 / 深色 / 浅色）">${ICON.palette}</button>
+        <div class="gx-scene" aria-hidden="true">
+            <svg class="gx-scene__art" viewBox="0 0 228 64" preserveAspectRatio="xMidYMid slice" fill="none">
+                <defs>
+                    <clipPath id="${uid}Clip"><rect width="228" height="64"/></clipPath>
+                </defs>
+                <g clip-path="url(#${uid}Clip)">
+                    <g class="gx-scene__sun">
+                        <g class="gx-scene__rays">
+                            <path d="M42 5v3"/><path d="M42 30v3"/><path d="M28 19h3"/><path d="M53 19h3"/>
+                            <path d="M50.1 10.9l2.1-2.1"/><path d="M50.1 27.1l2.1 2.1"/><path d="M33.9 27.1l-2.1 2.1"/><path d="M33.9 10.9l-2.1-2.1"/>
+                        </g>
+                        <circle class="gx-scene__sunbody" cx="42" cy="19" r="8"/>
+                        <circle class="gx-scene__face" cx="39.2" cy="18" r="1.05"/>
+                        <circle class="gx-scene__face" cx="44.8" cy="18" r="1.05"/>
+                        <path class="gx-scene__smile" d="M39.2 22.8c1.6 1.8 4 1.8 5.6 0"/>
+                    </g>
+                    <g class="gx-scene__cloud">
+                        <circle class="gx-scene__cloudbody" cx="166" cy="20" r="7.5"/>
+                        <circle class="gx-scene__cloudbody" cx="175" cy="15.5" r="8.5"/>
+                        <circle class="gx-scene__cloudbody" cx="184" cy="20" r="7"/>
+                        <rect class="gx-scene__cloudbody" x="158.5" y="19" width="32.5" height="10" rx="5"/>
+                    </g>
+                    <g class="gx-scene__drop gx-scene__drop--1"><path d="M166 28c1.1 1.8 1.7 2.7 1.7 3.5a1.7 1.7 0 0 1-3.4 0c0-.8.6-1.7 1.7-3.5z"/></g>
+                    <g class="gx-scene__drop gx-scene__drop--2"><path d="M174 30c1 1.6 1.5 2.4 1.5 3.1a1.5 1.5 0 0 1-3 0c0-.7.5-1.5 1.5-3.1z"/></g>
+                    <g class="gx-scene__drop gx-scene__drop--3"><path d="M183 28c1.1 1.8 1.7 2.7 1.7 3.5a1.7 1.7 0 0 1-3.4 0c0-.8.6-1.7 1.7-3.5z"/></g>
+                    <g class="gx-scene__birds"><path d="M106 15q2.8-2.8 5.6 0q2.8-2.8 5.6 0"/><path d="M121 21q2-2 4 0q2-2 4 0" opacity=".75"/></g>
+                    <path class="gx-scene__hill--far" d="M-10 46Q6 40 18 35Q22 33 26 35Q38 41 50 46Q62 40 74 30Q78 27 82 30Q96 40 112 46Q120 43 130 45L130 46Z"/>
+                    <path class="gx-scene__hill--mid" d="M2 46Q16 41 26 33Q31 29.5 36 33Q48 41 62 46Z"/>
+                    <path class="gx-scene__snow" d="M26 33Q31 29.5 36 33Q33.5 35.5 31 34.5Q28.5 35.5 26 33Z"/>
+                    <path class="gx-scene__hill--near" d="M58 46Q72 40 84 33Q88 30 92 33Q104 40 120 46Z"/>
+                    <path class="gx-scene__snow" d="M84 33Q88 30 92 33Q89.5 35.5 88 34.5Q86.5 35.5 84 33Z"/>
+                    <rect class="gx-scene__sea" x="0" y="43" width="228" height="21"/>
+                    <rect class="gx-scene__mist" x="22" y="39.5" width="26" height="3" rx="1.5"/>
+                    <g class="gx-scene__boat"><path class="gx-scene__sail" d="M146 44L146 33L155 43Z"/><path class="gx-scene__hull" d="M139 44h18l-2.8 4h-12.4z"/></g>
+                    <g class="gx-scene__wave gx-scene__wave--back"><path d="M-40 49 q9 -4.5 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0"/></g>
+                    <g class="gx-scene__wave gx-scene__wave--mid"><path d="M-40 54 q9 -4.5 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0"/></g>
+                    <g class="gx-scene__wave gx-scene__wave--front"><path d="M-40 59 q9 -4.5 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0"/></g>
+                </g>
+            </svg>
+        </div>
+        <div class="gx-side__body">
+            <div class="gx-side__stats" data-role="stats"></div>
+            <div class="gx-side__tools">
+                <button type="button" class="gx-mini" data-act="theme" title="切换外观（跟随思源 / 深色 / 浅色）">${ICON.palette}</button>
+            </div>
         </div>
     </div>
 </aside>
