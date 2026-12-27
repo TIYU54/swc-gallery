@@ -1,32 +1,38 @@
-# Lumen Gallery (光影图库)
+# Lumen Gallery / 光影图库
 
 ![Lumen Gallery](./preview.png)
 
-A minimalist black & white gallery plugin for SiYuan: albums, masonry / grid / list views, lightbox viewer, favorites, tags, batch tools, slideshow, drag & drop and clipboard upload, with dark & light themes.
+A modern flat gallery plugin for SiYuan: albums, masonry/grid/list/timeline views, lightbox, theme skins, favorites, tags, batch tools, smart albums, trash, EXIF, photo map, image editor and export. Supports light, dark and night themes.
 
 ## Open
 
-- Top-bar image button on the right
-- Command palette: `Open Lumen Gallery` (hotkey `⌥ ⇧ G`)
-
-It opens as a custom tab; multiple tabs or split view are supported.
+- Image icon in the top bar
+- Command palette: `Open Lumen Gallery` (`⌥ ⇧ G`)
 
 ## Features
 
-- **Albums**: create / rename / delete albums, upload into a chosen album, drag cards onto an album to move them.
-- **Views**: masonry (default), grid and list, switchable in one click; a size slider tunes card width live.
-- **Filters**: all photos, favorites, recently added, per album, per tag; live search across file name, album and tag.
-- **Sort**: newest, oldest, name A→Z, name Z→A.
-- **Lightbox**: prev/next, wheel zoom, drag pan, rotate, double-click zoom, original image, slideshow, film strip.
-- **Info panel**: metadata, tags, move to album, copy link, copy Markdown, rename, delete.
-- **Batch mode**: select all, batch favorite / move / delete.
-- **Upload**: toolbar button, drop files onto the window, paste images from clipboard (including screenshots).
-- **Auto paste**: toggle the lightning button in the toolbar (persisted): after copying an image file in Finder or an image/screenshot from a browser or chat app, it is saved into the current album automatically within ~1s; click again to turn off.
-- **Theme**: light → dark → follow SiYuan.
+| Module | Description |
+| --- | --- |
+| Albums | Create, rename, delete and upload to albums; album context menu; drag photos between albums |
+| Views | Masonry / Grid / List / Timeline; live card size slider |
+| Browse | All photos, favorites, recent, trash, smart albums; filter by album or tag |
+| Search & Filter | Live search by name, album or tag; combine date, format, size, favorite and tag filters |
+| Sort | Added newest/oldest, name A→Z/Z→A, shot time newest/oldest |
+| Themes | Multiple built-in skins and custom colors, light/dark/night modes |
+| Lightbox | Prev/next, wheel zoom, pan, rotate, double-click zoom, original size, slideshow, filmstrip; info panel with tags, description, OCR, EXIF, rename, move, delete |
+| Image Editor | Crop, rotate, scale, quality, format and watermark in lightbox; save copy or replace original |
+| Batch | Select mode: select all, favorite, tag, rename, move, export, move to trash or delete permanently |
+| Smart Albums | Rule-based albums by album, tag, format, date or favorite |
+| Trash | Deleted items go to trash; search, restore to original album or delete permanently |
+| Cleanup | Duplicate detection, batch tags, template-based batch rename |
+| Export | Export HTML album, ZIP package and report ZIP with images |
+| Upload | Top-bar upload, drag files into window, paste clipboard image with ⌘/Ctrl+V |
+| Auto Paste | Toggle the lightning button to auto-save copied images into the current album |
+| Photo Map | Show photo locations from EXIF GPS on a map |
+| Shortcuts | `/` search, `Esc` exit select/close lightbox, `←/→` navigate, `Space` slideshow, `Delete` delete |
 
-## Storage
+## Data
 
-- Files: `workspace/data/public/swc-gallery/<album>/<file>`
+- Images: `workspace/data/public/swc-gallery/<album>/<filename>`
 - Metadata: `workspace/data/storage/petal/swc-gallery/gallery-meta.json`
-
-Files live under `public`, so they can be referenced in notes via `/public/swc-gallery/...`.
+- Clipboard bridge: `workspace/data/plugins/swc-gallery/clip-bridge.cjs`

@@ -2,7 +2,7 @@
   "name": "swc-gallery",
   "author": "失焦",
   "url": "https://github.com/TIYU54/swc-gallery",
-  "version": "1.0.25",
+  "version": "1.1.0",
   "minAppVersion": "3.0.0",
   "backends": [
     "all"
@@ -16,8 +16,8 @@
     "zh_CN": "光影图库"
   },
   "description": {
-    "default": "A minimalist black & white gallery: albums, masonry/grid/list views, lightbox viewer, favorites, tags, batch tools, slideshow, auto-paste, context menu and drag & drop upload, with dark & light themes.",
-    "zh_CN": "极简黑白风图库：相册、瀑布流/网格/列表、灯箱查看、收藏、标签、批量整理、幻灯片、自动粘贴、右键菜单与拖拽上传，适配深色/浅色主题。"
+    "default": "A modern flat gallery: themes, albums, masonry/grid/list/timeline views, lightbox, filters & smart albums, trash, favorites, tags, batch tools, EXIF, photo map, image editor and export, with dark/light themes.",
+    "zh_CN": "现代扁平风图库：多主题、相册、瀑布流/网格/列表/时间线、灯箱、多条件筛选与智能相册、回收站、收藏标签、批量整理、EXIF、照片地图、图片编辑与导出，适配深浅色与夜间模式。"
   },
   "readme": {
     "default": "README.md",
